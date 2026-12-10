@@ -200,11 +200,18 @@ fn delegate_single_attr(
                 trait_ident,
                 implementer_ident
             );
+            // The `Match*` trait only constrains the other variants' types to the first one's
+            // associated types; with a single variant it would be unused (`dead_code` warning)
+            let use_assoc_ty_bounds = if other_types.is_empty() {
+                quote! {}
+            } else {
+                quote! { #macro_name!{use_assoc_ty_bounds} }
+            };
             quote! {
                 #[allow(non_snake_case)]
                 mod #mod_name {
                     use super::*;
-                    #macro_name!{use_assoc_ty_bounds}
+                    #use_assoc_ty_bounds
                     impl <#(#impl_generics,)*> #trait_path_full for #implementer_ident #ty_generics #where_clause {
                         #macro_name!{body_enum(#inline_attr <#trait_generics_p>, #first_type, (#(#other_types),*), (#(#implementer_ident::#variant_idents),*))}
                     }
