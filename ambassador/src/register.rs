@@ -184,7 +184,7 @@ fn make_assoc_ty_bound(
     quote! {
         #[doc(hidden)]
         #[allow(non_camel_case_types)]
-        pub trait #match_name<#gen_params_t ambassador_X: #trait_ident<#gen_tokens>>: #new_bound #gen_where {}
+        trait #match_name<#gen_params_t ambassador_X: #trait_ident<#gen_tokens>>: #new_bound #gen_where {}
         #[allow(non_camel_case_types)]
         impl<#gen_params_t ambassador_X: #trait_ident<#gen_tokens>, ambassador_Y: #new_bound> #match_name<#gen_tokens ambassador_X> for ambassador_Y #gen_where {}
     }
